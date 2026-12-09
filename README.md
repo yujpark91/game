@@ -1,4 +1,4 @@
-# Game
+# Vacation Todo
 
 TypeScript + Vite + Phaser 3 기반 웹 게임 프로젝트.
 
