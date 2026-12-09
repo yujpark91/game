@@ -1,0 +1,25 @@
+rules_version = '2';
+
+// vacation0191 Firestore 보안 규칙
+// 이 파일을 고친 뒤에는 Firebase 콘솔 → Firestore → 규칙 에 붙여 넣고 [게시] 해야 적용됩니다.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 방 공용 상태: 로그인(익명 포함)한 사람만 읽기/쓰기
+    match /rooms/{roomId} {
+      allow read, write: if request.auth != null;
+
+      // 플레이어 상태: 같은 방 사람은 누구나 읽고, 쓰기는 본인 문서만
+      match /players/{uid} {
+        allow read: if request.auth != null;
+        allow create, update: if request.auth != null && request.auth.uid == uid;
+        allow delete: if request.auth != null && request.auth.uid == uid;
+      }
+    }
+
+    // 그 밖의 경로는 모두 막음
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
