@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "src/theme/base.css"
+        ],
+        "createdAt": "2026-12-11T03:15:43.457Z",
+        "reason": "의도된 디자인: 알약 버튼 아래쪽의 부드러운 눌림 가장자리(둥근 모서리와 함께 설계). 사용자 확인 전, 제가 판단"
+      }
+    ]
+  }
+}

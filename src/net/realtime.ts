@@ -22,6 +22,7 @@ export interface Player {
   name: string;
   state: State;
   lastSeen: number; // ms
+  online: boolean;
   isMe: boolean;
 }
 
@@ -30,7 +31,7 @@ export interface Room {
   readonly uid: string;
   setState(partial: State): void;
   setName(name: string): Promise<void>;
-  onPlayers(cb: (players: Player[]) => void): () => void;
+  onPlayers(cb: (players: Player[]) => void, opts?: { includeOffline?: boolean }): () => void;
   setRoom(partial: State): Promise<void>;
   onRoom(cb: (data: State) => void): () => void;
   leave(): Promise<void>;
@@ -81,6 +82,8 @@ export async function connect(): Promise<string> {
   const cred = await authMod.signInAnonymously(auth);
   return cred.user.uid;
 }
+
+export async function getSdk() { const s = await loadSdk(); return s; }
 
 function toMillis(v: Any): number {
   if (!v) return 0;
@@ -145,11 +148,12 @@ export async function joinRoom(roomId: string, name: string, initialState: State
   // --- 구독 관리 ---
   const unsubs = new Set<() => void>();
 
-  const onPlayers = (cb: (players: Player[]) => void) => {
+  const onPlayers = (cb: (players: Player[]) => void, opts: { includeOffline?: boolean } = {}) => {
     let latest: Player[] = [];
     const emit = () => {
       const now = Date.now();
-      cb(latest.filter((p) => p.isMe || now - p.lastSeen < OFFLINE_AFTER_MS));
+      const withOnline = latest.map((p) => ({ ...p, online: p.isMe || now - p.lastSeen < OFFLINE_AFTER_MS }));
+      cb(opts.includeOffline ? withOnline : withOnline.filter((p) => p.online));
     };
     const off = fs.onSnapshot(playersRef, (snap: Any) => {
       latest = snap.docs
@@ -160,6 +164,7 @@ export async function joinRoom(roomId: string, name: string, initialState: State
             name: String(data.name ?? ''),
             state: (data.state ?? {}) as State,
             lastSeen: data.online === false ? 0 : toMillis(data.lastSeen),
+            online: true,
             isMe: d.id === uid,
           } as Player;
         });

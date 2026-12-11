@@ -9,6 +9,8 @@ npm run dev      # 개발 서버
 npm run build    # 타입체크 + 프로덕션 빌드
 ```
 
+> 어디를 고치면 되는지는 **EDITING.md** 에 정리해 두었습니다.
+
 ## 구조
 - `src/main.ts` — Phaser 게임 설정
 - `src/scenes/` — 씬 (Boot, Game)

@@ -2,12 +2,27 @@
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#dfe9d2" />
     <title>Vacation Todo</title>
-    <style>html,body{margin:0;height:100%;background:#111}#game{width:100%;height:100%}</style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <div id="game"></div>
+    <!-- 화면 뼈대. 내용은 src/ui 아래 파일들이 채웁니다 (EDITING.md 참고) -->
+    <div id="app">
+      <div class="frame" id="frame">
+        <main id="screens">
+          <section class="screen" id="screen-village" aria-label="마을"><div id="map"></div><div id="hud"></div></section>
+          <section class="screen" id="screen-home" aria-label="내 집"></section>
+          <section class="screen" id="screen-chat" aria-label="서버 채팅"></section>
+        </main>
+        <nav id="tabs" aria-label="메뉴"></nav>
+        <div id="sheetHost"></div>
+        <div id="toastHost" aria-live="polite"></div>
+      </div>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
